@@ -18,7 +18,7 @@
 
   <div>
     <%= form.label :entity_type, style: "display: block" %>
-    <%= form.text_field :entity_type %>
+    <%= form.select :entity_type, Business::ENTITY_TYPES, include_blank: "Choose one" %>
   </div>
 
   <div>
