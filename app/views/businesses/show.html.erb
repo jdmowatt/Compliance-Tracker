@@ -8,3 +8,23 @@
 
   <%= button_to "Destroy this business", @business, method: :delete %>
 </div>
+
+<p style="color: red"><%= alert %></p>
+
+<h2>Deadlines</h2>
+<ul>
+  <% @business.deadlines.order(:due_on).each do |deadline| %>
+    <li>
+      <%= deadline.title %> due <%= deadline.due_on.to_fs(:long) %>
+      <%= "(done)" if deadline.completed? %>
+      <%= button_to deadline.completed? ? "Reopen" : "Mark done", [@business, deadline], method: :patch %>
+      <%= button_to "Delete", [@business, deadline], method: :delete %>
+    </li>
+  <% end %>
+</ul>
+
+<%= form_with model: [@business, Deadline.new] do |form| %>
+  <%= form.text_field :title, placeholder: "Annual report" %>
+  <%= form.date_field :due_on %>
+  <%= form.submit "Add deadline" %>
+<% end %>

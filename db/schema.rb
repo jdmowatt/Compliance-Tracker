@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_225359) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_211426) do
   create_table "businesses", force: :cascade do |t|
     t.string "name"
     t.string "entity_type"
@@ -18,4 +18,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_225359) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
+
+  create_table "deadlines", force: :cascade do |t|
+    t.string "title"
+    t.date "due_on"
+    t.boolean "completed", default: false, null: false
+    t.integer "business_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["business_id"], name: "index_deadlines_on_business_id"
+  end
+
+  add_foreign_key "deadlines", "businesses"
 end
