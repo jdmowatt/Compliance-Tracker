@@ -3,7 +3,7 @@ class BusinessesController < ApplicationController
 
   # GET /businesses or /businesses.json
   def index
-    @businesses = Business.all
+    @businesses = Current.user.businesses
   end
 
   # GET /businesses/1 or /businesses/1.json
@@ -21,7 +21,7 @@ class BusinessesController < ApplicationController
 
   # POST /businesses or /businesses.json
   def create
-    @business = Business.new(business_params)
+    @business = Current.user.businesses.new(business_params)
 
     respond_to do |format|
       if @business.save
@@ -60,7 +60,7 @@ class BusinessesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_business
-      @business = Business.find(params.expect(:id))
+      @business = Current.user.businesses.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

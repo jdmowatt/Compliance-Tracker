@@ -24,7 +24,7 @@ class DeadlinesController < ApplicationController
   private
 
   def set_business
-    @business = Business.find(params[:business_id])
+    @business = Current.user.businesses.find(params[:business_id])
   end
 
   def deadline_params
